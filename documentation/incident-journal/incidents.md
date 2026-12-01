@@ -142,3 +142,36 @@ Add-ADGroupMember -Identity "GG_Dept_Finance" -Members csantos
 - Running the same command a second time reported "already exists, skipping" and created nothing.
 
 **Lesson:** Safe defaults matter in scripts. Making a preview the default, and requiring a deliberate switch for real changes, prevents accidents. A script that can be run twice without causing harm is much easier to trust.
+
+---
+
+## INC-007: User forgot password (simulated ticket)
+
+**Date:** 2026-12-01
+**Phase:** Troubleshooting scenarios
+
+**Ticket:** An Administration employee (`smendoza`) reports that she forgot her password and cannot log in.
+
+**Diagnosis:** Checked the account with `Get-ADUser -Properties LockedOut`. The account was enabled and not locked, so the problem was only the forgotten password.
+
+**Fix:**
+
+```powershell
+Set-ADAccountPassword -Identity smendoza -Reset -NewPassword (Read-Host -AsSecureString "Enter a new temporary password")
+Set-ADUser -Identity smendoza -ChangePasswordAtLogon $true
+Unlock-ADAccount -Identity smendoza
+```
+
+- `-Reset` sets a new password without needing the old one.
+- The password is typed at a hidden prompt, so it never appears on screen or in a file.
+- `-ChangePasswordAtLogon` makes the user choose her own password, so IT does not know it.
+- `Unlock-ADAccount` clears any lockout and is harmless if there is none.
+
+**Verification:**
+- The commands completed without errors.
+- `PasswordExpired` showed `True`, so a password change is required at next logon.
+- `LockedOut` showed `False` and `Enabled` showed `True`.
+
+**Note:** `PasswordLastSet` appears blank when an account is set to change its password at next logon, so it cannot be used to confirm a reset in that state. A login from a domain-joined client was not tested, because the lab has none yet.
+
+**Lesson:** A real technician confirms the caller's identity before resetting a password, because a reset is also how an attacker takes over an account. Forcing a change at next logon keeps the real password known only to the user.
