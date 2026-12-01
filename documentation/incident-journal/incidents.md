@@ -83,3 +83,35 @@ Set-TimeZone -Id "Singapore Standard Time"
 **Verification:** `Get-ADOrganizationalUnit -Filter "Name -eq 'clear'"` returned nothing, and the OU disappeared from the console after a refresh.
 
 **Lesson:** Check what is inside an object before deleting it. The deletion protection exists so that removing an OU is a deliberate, two-step action.
+
+---
+## INC-005: User gets Access Denied on department folder (simulated)
+
+**Date:** 2026-12-01
+**Phase:** Troubleshooting scenarios
+
+**Ticket:** A Finance employee (`csantos`) reports that the Finance shared folder worked yesterday but now gives Access Denied.
+
+**Symptom:** Access Denied on `\\SRV-DC01\Finance`.
+
+**Cause:** The user had been removed from the `GG_Dept_Finance` security group. The folder's permissions only allow that group, so without membership he had no access. This was created on purpose with `Remove-ADGroupMember` to practice the diagnosis.
+
+**Diagnosis:** Because access in this lab comes from groups, the first check was the user's group membership:
+
+```powershell
+Get-ADPrincipalGroupMembership -Identity csantos | Format-Table Name
+```
+
+The result listed only `Domain Users`. `GG_Dept_Finance` was missing.
+
+**Fix:**
+
+```powershell
+Add-ADGroupMember -Identity "GG_Dept_Finance" -Members csantos
+```
+
+**Verification:**
+1. The group check listed both `Domain Users` and `GG_Dept_Finance`.
+2. The Effective Access tool on `C:\Shares\Finance` showed Modify-level access for the user again.
+
+**Lesson:** For "Access Denied" tickets, check group membership first, then the folder's permissions. In a real environment, a user keeps the group list from their last sign-in, so after a fix they would need to sign out and back in. That was not tested here because the lab has no domain-joined client yet.
