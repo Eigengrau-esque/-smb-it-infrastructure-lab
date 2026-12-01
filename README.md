@@ -11,6 +11,7 @@ All employee data is fictional.
 - Department security groups
 - PowerShell scripts that create and offboard employee accounts from a CSV file
 - Department file shares with permissions controlled by security groups
+- Group Policy: one user GPO for Finance and one computer GPO for workstations
 
 ## Environment
 
@@ -63,7 +64,7 @@ Both scripts ask for input at run time and never store passwords.
 | 3 | OUs and security groups | Done |
 | 4 | Onboarding and offboarding automation | Done |
 | 5 | File shares and access permissions | Done |
-| 6 | Group Policy | Planned |
+| 6 | Group Policy | Done |
 | 7 | Incident journal and troubleshooting scenarios | Planned |
 | 8 | Final documentation and presentation | Planned |
 
