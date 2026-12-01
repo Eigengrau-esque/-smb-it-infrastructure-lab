@@ -1,2 +1,72 @@
-# -smb-it-infrastructure-lab
-Simulated small business IT infrastructure using Windows Server, Active Directory, PowerShell, and Linux.
+# SMB IT Infrastructure Lab
+
+A hands-on lab that simulates the IT infrastructure of a fictional small business with about 20 employees. It is built with Windows Server 2022, Active Directory, DNS, and PowerShell, to practice the work of an IT support or junior system administrator.
+
+All employee data is fictional.
+
+## What is built so far
+
+- A Windows Server 2022 domain controller (`SRV-DC01`) running Active Directory and DNS
+- A domain called `corp.test` with an OU structure for four departments
+- Department security groups
+- PowerShell scripts that create and offboard employee accounts from a CSV file
+
+## Environment
+
+| Component | Details |
+|---|---|
+| Virtualization | Oracle VirtualBox on Windows 11 |
+| Server | Windows Server 2022 Evaluation, 3 GB RAM, 2 vCPUs |
+| Domain | corp.test (NetBIOS: CORP) |
+| Network | Adapter 1 NAT for internet, Adapter 2 internal network `LAB-INT` (192.168.10.0/24) |
+
+## Departments
+
+| Department | Purpose |
+|---|---|
+| Administration | Office administration and operations |
+| Finance | Accounting, payroll, and financial operations |
+| HR | Employee management and recruitment |
+| IT | Technical support and infrastructure management |
+
+## Repository contents
+
+```
+smb-it-infrastructure-lab/
+├── README.md
+├── documentation/
+│   └── active-directory-structure.md
+├── scripts/
+│   ├── onboarding/
+│   │   └── New-EmployeeOnboarding.ps1
+│   └── offboarding/
+│       └── Disable-EmployeeOffboarding.ps1
+└── data/
+    └── employees-sample.csv
+```
+
+## Scripts
+
+**New-EmployeeOnboarding.ps1** reads a CSV file, checks each row, and creates the user in the right department OU and group. It skips users that already exist and has a dry-run mode that previews changes.
+
+**Disable-EmployeeOffboarding.ps1** disables an account, removes it from department groups, records the date and reason, and moves it to a Disabled Users OU. It refuses protected accounts and skips accounts that are already disabled.
+
+Both scripts ask for input at run time and never store passwords.
+
+## Roadmap
+
+| Phase | Deliverable | Status |
+|---|---|---|
+| 1 | Windows Server installation and preparation | Done |
+| 2 | Active Directory and DNS | Done |
+| 3 | OUs and security groups | Done |
+| 4 | Onboarding and offboarding automation | Done |
+| 5 | File shares and access permissions | Planned |
+| 6 | Group Policy | Planned |
+| 7 | Incident journal and troubleshooting scenarios | Planned |
+| 8 | Final documentation and presentation | Planned |
+
+## Security notes
+
+- Only fictional data is used.
+- No passwords, ISO files, virtual disks, or product keys are stored here.
