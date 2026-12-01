@@ -6,51 +6,74 @@ This document describes the Group Policy configuration for the SMB IT Infrastruc
 
 Group Policy applies rules automatically to users and computers in the domain. A Group Policy Object (GPO) is a named bundle of settings. It takes effect when it is linked to an OU, and it then applies to everything inside that OU.
 
-Because each department has its own OU, a GPO can give one department rules without affecting the others.
+There are two kinds of settings:
+
+| Kind | Applies to | Decided by |
+|---|---|---|
+| User settings | The person, on any computer | The OU the **user** is in |
+| Computer settings | The machine, whoever logs in | The OU the **computer** is in |
 
 ## Naming convention
 
 GPOs are named `<TYPE>-<Target>-<Purpose>`:
 
 - `USR` means the GPO holds user settings
-- The target is who it applies to
+- `CMP` means the GPO holds computer settings
+- The target is who or what it applies to
 - The purpose is what it does
 
 ## GPOs
 
-| GPO | Linked to | Type | Purpose |
+| GPO | Type | Linked to | Purpose |
 |---|---|---|---|
-| USR-Finance-Restrictions | OU=Finance,OU=Departments,OU=Company,DC=corp,DC=test | User settings | Restrictions for Finance department users |
+| USR-Finance-Restrictions | User | OU=Finance,OU=Departments,OU=Company,DC=corp,DC=test | Restrictions for Finance department users |
+| CMP-Workstations-LoginBanner | Computer | OU=Workstations,OU=Company,DC=corp,DC=test | Legal notice shown before login |
 
 The two default policies (Default Domain Policy and Default Domain Controllers Policy) were left unchanged.
 
-## Settings in USR-Finance-Restrictions
+## Settings
+
+### USR-Finance-Restrictions
 
 | Setting | Value |
 |---|---|
 | Prohibit access to Control Panel and PC settings | Enabled |
 
-This is stored as the registry value `NoControlPanel = 1` under `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer`.
+Stored as the registry value `NoControlPanel = 1` under `HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer`.
 
-## How it was set up
+### CMP-Workstations-LoginBanner
+
+| Setting | Value |
+|---|---|
+| Message title | Authorized Use Only |
+| Message text | This computer is company property. Use is limited to authorized users, and activity may be monitored. |
+
+Stored as the registry values `legalnoticecaption` and `legalnoticetext` under `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System`.
+
+## How they were set up
 
 ```powershell
+# GPO 1: user settings for Finance
 New-GPO -Name "USR-Finance-Restrictions" -Comment "Restrictions for Finance department users"
-
 New-GPLink -Name "USR-Finance-Restrictions" -Target "OU=Finance,OU=Departments,OU=Company,DC=corp,DC=test"
-
 Set-GPRegistryValue -Name "USR-Finance-Restrictions" -Key "HKCU\Software\Microsoft\Windows\CurrentVersion\Policies\Explorer" -ValueName "NoControlPanel" -Type DWord -Value 1
+
+# GPO 2: computer settings for workstations
+New-GPO -Name "CMP-Workstations-LoginBanner" -Comment "Legal notice shown before login on workstations"
+New-GPLink -Name "CMP-Workstations-LoginBanner" -Target "OU=Workstations,OU=Company,DC=corp,DC=test"
+Set-GPRegistryValue -Name "CMP-Workstations-LoginBanner" -Key "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" -ValueName "legalnoticecaption" -Type String -Value "Authorized Use Only"
+Set-GPRegistryValue -Name "CMP-Workstations-LoginBanner" -Key "HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\System" -ValueName "legalnoticetext" -Type String -Value "This computer is company property. Use is limited to authorized users, and activity may be monitored."
 ```
 
 ## Verification
 
-- `Get-GPInheritance` confirmed the GPO is linked to the Finance OU, enabled, and first in link order.
-- The Settings tab in Group Policy Management shows the policy as Enabled.
-- Group Policy Modeling was used to simulate logins:
-  - `csantos` (Finance) receives USR-Finance-Restrictions.
-  - `kalvarez` (IT) does not receive it.
+- `Get-GPInheritance` confirmed each GPO is linked to its OU, enabled, and first in link order.
+- `Get-GPRegistryValue` confirmed the registry values are set.
+- Group Policy Modeling was used to simulate:
+  - `csantos` (Finance) receives USR-Finance-Restrictions, and `kalvarez` (IT) does not.
+  - A computer in the Workstations OU receives CMP-Workstations-LoginBanner, and a computer in the Servers OU does not.
 
 ## Limitations
 
-- Testing was done with Group Policy Modeling because the lab runs a single VM. The restriction has not yet been observed on a Windows client joined to the domain. This is planned as a future test.
-- The GPO currently applies to the Finance department only.
+- Testing was done with Group Policy Modeling because the lab runs a single VM. The effects (a blocked Control Panel, a login banner) have not yet been observed on a Windows client joined to the domain. This is planned as a future test.
+- No computer accounts exist yet in the Workstations OU.
