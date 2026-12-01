@@ -61,7 +61,7 @@ Both scripts ask for input at run time and never store passwords.
 | 2 | Active Directory and DNS | Done |
 | 3 | OUs and security groups | Done |
 | 4 | Onboarding and offboarding automation | Done |
-| 5 | File shares and access permissions | Planned |
+| 5 | File shares and access permissions | Done |
 | 6 | Group Policy | Planned |
 | 7 | Incident journal and troubleshooting scenarios | Planned |
 | 8 | Final documentation and presentation | Planned |
