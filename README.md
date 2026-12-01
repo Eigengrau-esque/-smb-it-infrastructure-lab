@@ -10,6 +10,7 @@ All employee data is fictional.
 - A domain called `corp.test` with an OU structure for four departments
 - Department security groups
 - PowerShell scripts that create and offboard employee accounts from a CSV file
+- Department file shares with permissions controlled by security groups
 
 ## Environment
 
