@@ -12,6 +12,7 @@ All employee data is fictional.
 - PowerShell scripts that create and offboard employee accounts from a CSV file
 - Department file shares with permissions controlled by security groups
 - Group Policy: one user GPO for Finance and one computer GPO for workstations
+- An incident journal with real problems and practice help desk tickets
 
 ## Environment
 
