@@ -65,8 +65,8 @@ Both scripts ask for input at run time and never store passwords.
 | 4 | Onboarding and offboarding automation | Done |
 | 5 | File shares and access permissions | Done |
 | 6 | Group Policy | Done |
-| 7 | Incident journal and troubleshooting scenarios | Planned |
-| 8 | Final documentation and presentation | Planned |
+| 7 | Incident journal and troubleshooting scenarios | Done |
+| 8 | Final documentation and presentation | Done |
 
 ## Security notes
 
