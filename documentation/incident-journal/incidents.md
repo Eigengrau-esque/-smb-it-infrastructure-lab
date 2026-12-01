@@ -115,3 +115,30 @@ Add-ADGroupMember -Identity "GG_Dept_Finance" -Members csantos
 2. The Effective Access tool on `C:\Shares\Finance` showed Modify-level access for the user again.
 
 **Lesson:** For "Access Denied" tickets, check group membership first, then the folder's permissions. In a real environment, a user keeps the group list from their last sign-in, so after a fix they would need to sign out and back in. That was not tested here because the lab has no domain-joined client yet.
+
+---
+
+## INC-006: New hire needs an account (simulated ticket)
+
+**Date:** 2026-12-01
+**Phase:** Troubleshooting scenarios
+
+**Ticket:** HR asks for an account for a new Accounting Clerk in Finance, starting Monday.
+
+**Problem:** The onboarding script always read the full company CSV, so creating one account would have meant editing the script each time. The `$DryRun` setting was also a line in the file that had to be changed by hand, which made it easy to make real changes by mistake.
+
+**Change made:** The top of `New-EmployeeOnboarding.ps1` now takes two options:
+- `-CsvPath` chooses which CSV file to read, and defaults to `employees.csv`
+- `-Live` must be typed to make real changes, so the script previews by default
+
+**Procedure:**
+1. Created a CSV with one row for the new hire.
+2. Previewed with `New-EmployeeOnboarding.ps1 -CsvPath C:\Lab\new-hire.csv`.
+3. Created the account with the same command plus `-Live`.
+
+**Verification:**
+- `Get-ADUser` showed the account enabled, with the correct title and department, in the Finance OU, with a forced password change at first logon.
+- `Get-ADPrincipalGroupMembership` showed `Domain Users` and `GG_Dept_Finance`.
+- Running the same command a second time reported "already exists, skipping" and created nothing.
+
+**Lesson:** Safe defaults matter in scripts. Making a preview the default, and requiring a deliberate switch for real changes, prevents accidents. A script that can be run twice without causing harm is much easier to trust.
