@@ -38,19 +38,24 @@ All employee data is fictional.
 smb-it-infrastructure-lab/
 ├── README.md
 ├── documentation/
-│   └── active-directory-structure.md
+│   ├── active-directory-structure.md
+│   ├── file-shares.md
+│   └── group-policy.md
 ├── scripts/
 │   ├── onboarding/
 │   │   └── New-EmployeeOnboarding.ps1
 │   └── offboarding/
 │       └── Disable-EmployeeOffboarding.ps1
-└── data/
-    └── employees-sample.csv
+├── data/
+│   ├── employees-sample.csv
+│   └── new-hire-sample.csv
+└── incident-journal/
+    └── incidents.md
 ```
 
 ## Scripts
 
-**New-EmployeeOnboarding.ps1** reads a CSV file, checks each row, and creates the user in the right department OU and group. It skips users that already exist and has a dry-run mode that previews changes.
+**New-EmployeeOnboarding.ps1** reads a CSV file, checks each row, and creates the user in the right department OU and group. It skips users that already exist. It previews by default, and adding `-Live` makes real changes. The `-CsvPath` option chooses which CSV file to read.
 
 **Disable-EmployeeOffboarding.ps1** disables an account, removes it from department groups, records the date and reason, and moves it to a Disabled Users OU. It refuses protected accounts and skips accounts that are already disabled.
 
