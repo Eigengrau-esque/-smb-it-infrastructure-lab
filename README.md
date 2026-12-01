@@ -13,6 +13,7 @@ All employee data is fictional.
 - Department file shares with permissions controlled by security groups
 - Group Policy: one user GPO for Finance and one computer GPO for workstations
 - An incident journal with real problems and practice help desk tickets
+- An architecture document and screenshots of the running lab
 
 ## Environment
 
