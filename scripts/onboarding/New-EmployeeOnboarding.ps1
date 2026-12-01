@@ -1,8 +1,12 @@
 # New-EmployeeOnboarding.ps1
 # Creates AD users from a CSV, places them in department OUs, adds them to department groups.
 
-$DryRun   = $true     # $true = report only, $false = actually create accounts
-$csvPath  = "C:\Lab\employees.csv"
+param(
+    [string]$CsvPath = "C:\Lab\employees.csv",
+    [switch]$Live
+)
+
+$DryRun = -not $Live    # preview by default; -Live makes real changes
 $baseOU   = "OU=Departments,OU=Company,DC=corp,DC=test"
 $groupOU  = "OU=Security Groups,OU=Company,DC=corp,DC=test"
 $domain   = "corp.test"
