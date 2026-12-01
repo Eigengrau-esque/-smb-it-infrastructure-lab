@@ -38,6 +38,7 @@ All employee data is fictional.
 smb-it-infrastructure-lab/
 ├── README.md
 ├── documentation/
+│   ├── architecture.md
 │   ├── active-directory-structure.md
 │   ├── file-shares.md
 │   └── group-policy.md
@@ -49,8 +50,9 @@ smb-it-infrastructure-lab/
 ├── data/
 │   ├── employees-sample.csv
 │   └── new-hire-sample.csv
-└── incident-journal/
-    └── incidents.md
+├── incident-journal/
+│   └── incidents.md
+└── screenshots/
 ```
 
 ## Scripts
@@ -78,3 +80,25 @@ Both scripts ask for input at run time and never store passwords.
 
 - Only fictional data is used.
 - No passwords, ISO files, virtual disks, or product keys are stored here.
+
+## Screenshots
+
+**Organizational Units** in Active Directory:
+
+![OU structure](screenshots/01-ou-structure.png)
+
+**Users per department**, counted with PowerShell:
+
+![Users by department](screenshots/02-users-by-department.png)
+
+**An offboarded account**, disabled and moved to the Disabled Users OU:
+
+![Offboarded user](screenshots/03-offboarded-user.png)
+
+**Folder permissions** on the Finance share, limited to SYSTEM, Administrators, and the Finance group:
+
+![Share permissions](screenshots/04-share-permissions.png)
+
+**Group Policy Objects** in Group Policy Management:
+
+![Group Policy](screenshots/05-group-policy.png)
